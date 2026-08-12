@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>Flow Library — Yoga & Movement for Jiu Jitsu</title>
 <meta name="description" content="Yoga and movement flows for jiu jitsu strength and conditioning: sun salutations, warrior flow, hip openers, moon salutation, grappler ground flow, and deep recovery yoga." />
 <meta name="publish-title" content="Flow Library">
@@ -38,7 +39,14 @@
     padding: 0 20px 80px;
   }
   .wrap { max-width: 860px; margin: 0 auto; }
-  header { text-align: center; padding: 56px 0 28px; }
+  .backlink {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 24px;
+    color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); transition: color .15s ease, border-color .15s ease;
+  }
+  .backlink:hover { color: var(--text); border-color: #3a4552; }
+  header { text-align: center; padding: 32px 0 28px; }
   .eyebrow {
     text-transform: uppercase; letter-spacing: 3px; font-size: 12px;
     color: var(--accent); font-weight: 700; margin-bottom: 12px;
@@ -129,6 +137,8 @@
 </head>
 <body>
 <div class="wrap">
+  <a class="backlink" href="/">&#8592; All pages</a>
+
   <header>
     <div class="eyebrow">Strength · Mobility · Jiu Jitsu</div>
     <h1 id="title">Flow Library</h1>
@@ -143,6 +153,7 @@
   <footer>
     <p>Flow before, hold after. Built for the mats and the bar.</p>
     <p style="margin-top:6px" id="version"></p>
+    <p style="margin-top:14px"><a href="/">&#8592; All pages</a></p>
   </footer>
 </div>
 
