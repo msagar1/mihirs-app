@@ -1,0 +1,15 @@
+{
+  "name": "mihirs-app",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "publish": "astro build && git add -A && git commit -m \"publish: update site\" && git push"
+  },
+  "dependencies": {
+    "astro": "^5.17.1"
+  }
+}
