@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Reference copy. Installed at ~/Library/LaunchAgents/app.mihirs.publish.plist
+     (HOME is expanded to the real path there — launchd does not expand ~). -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>app.mihirs.publish</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>HOME_PLACEHOLDER/code/mihirs.app/scripts/publish-inbox.sh</string>
+    </array>
+
+    <!-- Fires when the inbox directory changes (a file lands). -->
+    <key>WatchPaths</key>
+    <array>
+        <string>HOME_PLACEHOLDER/Library/Mobile Documents/com~apple~CloudDocs/PublishInbox</string>
+    </array>
+
+    <!-- Safety net: catches iCloud placeholders that need a second pass and
+         retries pushes that failed while 1Password was locked. -->
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>HOME_PLACEHOLDER/Library/Logs/mihirs-app-publish.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>HOME_PLACEHOLDER/Library/Logs/mihirs-app-publish.err.log</string>
+</dict>
+</plist>
