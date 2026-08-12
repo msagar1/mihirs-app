@@ -43,6 +43,10 @@ Files starting with `_` are ignored — that's why `_template.html` never appear
 ## Stack
 
 - **Astro 5**, static output, no framework JS shipped
-- **Cloudflare Pages** — build command `npm run build`, output directory `dist`
+- **Cloudflare Workers** (static assets) — build command `npm run build`, deploy command
+  `npx wrangler deploy`, config in `wrangler.jsonc` pointing at `./dist`
 - **Domain** mihirs.app (registered at Namecheap, DNS on Cloudflare). `.app` is HSTS-preloaded,
   so it is HTTPS-only by design — `http://` will not resolve, `https://` will.
+
+Note: Cloudflare serves `.html` files at extensionless URLs, so `/tools/flow-library.html`
+redirects to `/tools/flow-library`. Both work.

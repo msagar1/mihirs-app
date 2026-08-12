@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mihirs-app",
+  "compatibility_date": "2026-08-12",
+  // Static-assets-only Worker: no `main` entry point, Cloudflare just serves ./dist
+  "assets": {
+    "directory": "./dist"
+  }
+}

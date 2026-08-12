@@ -61,8 +61,16 @@ back — worth knowing when a card looks empty.
 
 ## Deployment
 
-- **Host**: Cloudflare Pages, connected to the `mihirs-app` GitHub repo, deploys on push to `main`
-- **Framework preset**: Astro · **Build command**: `npm run build` · **Output directory**: `dist`
+- **Host**: Cloudflare **Workers** (static assets), connected to the `mihirs-app` GitHub repo,
+  deploys on push to `main`. Not Pages — Cloudflare retired the Pages creation flow for new
+  projects, so this uses a static-assets-only Worker instead.
+- **`wrangler.jsonc`**: `assets.directory = "./dist"` and no `main` entry point. That combination
+  is what makes it an assets-only Worker; adding a `main` would turn it into a real Worker script.
+- **Build command**: `npm run build` · **Deploy command**: `npx wrangler deploy`
+- **URL shape**: `.html` requests redirect to extensionless paths — `/tools/flow-library.html`
+  301s to `/tools/flow-library`. That is Cloudflare's default `html_handling`
+  (`auto-trailing-slash`); both URLs reach the same page. Set `assets.html_handling` in
+  `wrangler.jsonc` to change it.
 - **Domain**: mihirs.app — registered at Namecheap, nameservers pointed at Cloudflare, DNS and
   SSL managed by Cloudflare
 - `.app` is on the HSTS preload list, so the site is HTTPS-only by design. `http://mihirs.app`
