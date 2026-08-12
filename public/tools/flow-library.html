@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flow Library — Yoga & Movement for Jiu Jitsu</title>
+<meta name="description" content="Yoga and movement flows for jiu jitsu strength and conditioning: sun salutations, warrior flow, hip openers, moon salutation, grappler ground flow, and deep recovery yoga." />
+<meta name="publish-title" content="Flow Library">
+<meta name="publish-desc" content="Yoga & movement flows for jiu jitsu strength & conditioning — warmups, hip openers, and recovery holds.">
+<meta name="publish-date" content="2026-08-11">
+<meta name="publish-tags" content="yoga, mobility, jiu jitsu">
+<meta name="publish-emoji" content="🧘">
+<style>
+  :root {
+    --bg: #0e1116;
+    --bg-soft: #161b22;
+    --card: #1a2029;
+    --card-hover: #202834;
+    --line: #2a323d;
+    --text: #e8edf2;
+    --muted: #97a3b1;
+    --accent: #5eba7d;
+    --accent-warm: #e0a458;
+    --warmup: #e0a458;
+    --recovery: #6ea8fe;
+    --anytime: #b48ce0;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #18202b 0%, var(--bg) 55%) fixed;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 20px 80px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; padding: 56px 0 28px; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 3px; font-size: 12px;
+    color: var(--accent); font-weight: 700; margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  .subtitle { color: var(--muted); font-size: clamp(15px, 3vw, 18px); margin-top: 12px; }
+  .rule {
+    margin: 26px auto 0; max-width: 620px; padding: 16px 20px;
+    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+    font-size: 14px; color: var(--muted);
+  }
+  .rule strong { color: var(--text); }
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin: 32px 0 8px; position: sticky; top: 0; padding: 14px 0;
+    background: linear-gradient(var(--bg) 70%, transparent); z-index: 10;
+  }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .15s ease; user-select: none;
+  }
+  .chip:hover { background: var(--card-hover); color: var(--text); }
+  .chip.active { background: var(--accent); color: #0b0f14; border-color: var(--accent); }
+  .count { text-align: center; color: var(--muted); font-size: 13px; margin: 4px 0 22px; }
+  .flow {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    margin-bottom: 16px; overflow: hidden; box-shadow: var(--shadow); transition: border-color .2s;
+  }
+  .flow:hover { border-color: #3a4552; }
+  .flow-head {
+    display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px; cursor: pointer;
+  }
+  .flow-head:hover { background: var(--card-hover); }
+  .flow-title { flex: 1; min-width: 0; }
+  .flow-title h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+  .sanskrit { color: var(--muted); font-size: 13px; font-style: italic; margin-top: 2px; }
+  .flow-summary { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .badge {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid transparent;
+  }
+  .badge.use-warmup { color: var(--warmup); background: rgba(224,164,88,0.12); border-color: rgba(224,164,88,0.3); }
+  .badge.use-recovery { color: var(--recovery); background: rgba(110,168,254,0.12); border-color: rgba(110,168,254,0.3); }
+  .badge.use-anytime { color: var(--anytime); background: rgba(180,140,224,0.12); border-color: rgba(180,140,224,0.3); }
+  .badge.meta { color: var(--muted); background: var(--bg-soft); border-color: var(--line); }
+  .chevron { color: var(--muted); flex-shrink: 0; transition: transform .25s ease; margin-top: 4px; font-size: 20px; }
+  .flow.open .chevron { transform: rotate(90deg); }
+  .flow-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .flow.open .flow-body { max-height: 3000px; }
+  .flow-body-inner { padding: 0 24px 24px; border-top: 1px solid var(--line); }
+  .why {
+    margin: 20px 0; padding: 14px 16px; border-left: 3px solid var(--accent);
+    background: var(--bg-soft); border-radius: 8px; font-size: 14px; color: var(--text);
+  }
+  .why b { color: var(--accent); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0 4px; font-size: 13px; color: var(--muted); }
+  .meta-row span b { color: var(--text); font-weight: 600; }
+  ol.steps { list-style: none; counter-reset: step; margin-top: 14px; }
+  ol.steps li {
+    counter-increment: step; position: relative; padding: 14px 0 14px 46px;
+    border-top: 1px solid var(--line);
+  }
+  ol.steps li:first-child { border-top: none; }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 14px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--bg-soft);
+    border: 1px solid var(--line); color: var(--accent); font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pose { font-weight: 700; font-size: 15px; }
+  .breath {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--accent-warm); background: rgba(224,164,88,0.1);
+    padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle;
+  }
+  .step-cue { color: var(--muted); font-size: 14px; margin-top: 3px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  .empty { text-align: center; color: var(--muted); padding: 40px; }
+  @media (max-width: 560px) {
+    .flow-head { padding: 18px 16px; }
+    .flow-body-inner { padding: 0 16px 18px; }
+    ol.steps li { padding-left: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Strength · Mobility · Jiu Jitsu</div>
+    <h1 id="title">Flow Library</h1>
+    <p class="subtitle" id="subtitle"></p>
+    <div class="rule" id="rule"></div>
+  </header>
+
+  <nav class="filters" id="filters"></nav>
+  <div class="count" id="count"></div>
+  <main id="flows"></main>
+
+  <footer>
+    <p>Flow before, hold after. Built for the mats and the bar.</p>
+    <p style="margin-top:6px" id="version"></p>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATA — single source of truth. To add/edit a flow, edit here
+   (or load the external flows.json — see the integration guide).
+   ============================================================ */
+const DATA = {
+  "meta": {
+    "title": "Flow Library",
+    "subtitle": "Yoga & movement flows for jiu jitsu strength & conditioning",
+    "owner": "Mihir Sagar",
+    "version": "1.0.0",
+    "updated": "2026-08-11",
+    "note": "Rule of thumb: flow before lifting (dynamic, breath-linked, keep moving), hold deep after (long static holds for recovery). Static deep stretching right before lifting can temporarily reduce strength and power."
+  },
+  "flows": [
+    { "id": "sun-a", "name": "Sun Salutation A", "sanskrit": "Surya Namaskar A", "use": "warmup", "level": "beginner", "duration": "3–5 min", "rounds": "2–3 slow rounds", "summary": "The classic breath-linked flow. One movement per breath. This is your foundation — master this and every other flow makes sense.", "why_bjj": "Warms the whole body, opens the posterior chain, and grooves the breath-with-movement rhythm you want on the mats.", "steps": [
+      { "pose": "Mountain (Tadasana)", "breath": "Inhale", "cue": "Stand tall, arms sweep overhead, palms meet." },
+      { "pose": "Forward Fold (Uttanasana)", "breath": "Exhale", "cue": "Hinge at the hips, fold over the legs, soft knees." },
+      { "pose": "Halfway Lift (Ardha Uttanasana)", "breath": "Inhale", "cue": "Flat back, hands to shins, long spine." },
+      { "pose": "Plank / Step Back", "breath": "Exhale", "cue": "Step or hop back to a strong plank, brace the core." },
+      { "pose": "Low Push-up (Chaturanga)", "breath": "Exhale", "cue": "Lower halfway with elbows tucked (or drop knees)." },
+      { "pose": "Upward Dog / Cobra", "breath": "Inhale", "cue": "Open the chest, roll the shoulders back and down." },
+      { "pose": "Downward Dog", "breath": "Exhale", "cue": "Hips up and back, pedal the heels, breathe here 3 breaths on the last round." },
+      { "pose": "Step Forward + Rise", "breath": "Inhale", "cue": "Step feet to hands, fold, then rise all the way up to stand." }
+    ]},
+    { "id": "sun-b", "name": "Sun Salutation B", "sanskrit": "Surya Namaskar B", "use": "warmup", "level": "intermediate", "duration": "5–7 min", "rounds": "2–3 rounds", "summary": "Sun A with more fire. Adds Chair (a squat hold) and Warrior I, so you build leg strength and standing hip work into the same breathing flow.", "why_bjj": "Builds real lower-body warmth and single-leg control — great on lower-body lift days or before a hard roll.", "steps": [
+      { "pose": "Chair (Utkatasana)", "breath": "Inhale", "cue": "From standing, bend the knees, sit back, arms overhead." },
+      { "pose": "Forward Fold (Uttanasana)", "breath": "Exhale", "cue": "Straighten legs, fold over." },
+      { "pose": "Halfway Lift", "breath": "Inhale", "cue": "Flat back, long spine." },
+      { "pose": "Chaturanga", "breath": "Exhale", "cue": "Step back, lower with control." },
+      { "pose": "Upward Dog", "breath": "Inhale", "cue": "Open the chest." },
+      { "pose": "Downward Dog", "breath": "Exhale", "cue": "Hips up and back." },
+      { "pose": "Warrior I — right (Virabhadrasana I)", "breath": "Inhale", "cue": "Step right foot forward, back heel down at an angle, bend front knee, arms up." },
+      { "pose": "Chaturanga → Up Dog → Down Dog", "breath": "Flow", "cue": "Vinyasa through to reset." },
+      { "pose": "Warrior I — left", "breath": "Inhale", "cue": "Repeat on the left side." },
+      { "pose": "Vinyasa back to Down Dog → rise", "breath": "Flow", "cue": "Step forward, rise up to Chair to begin the next round." }
+    ]},
+    { "id": "warrior", "name": "Warrior Flow", "sanskrit": "Virabhadrasana Sequence", "use": "anytime", "level": "intermediate", "duration": "5–6 min", "rounds": "1–2 rounds per side", "summary": "A standing sequence through the warriors. Highest-value flow for a grappler after the sun salutation — it builds the exact hip and base qualities your guard and passing need.", "why_bjj": "Deep lunges and wide stances open the hips and groin while training single-leg stability and base — transferable to guard retention and standing balance.", "steps": [
+      { "pose": "Warrior I", "breath": "3 breaths", "cue": "Front knee over ankle, hips square forward, arms reaching up." },
+      { "pose": "Warrior II", "breath": "3 breaths", "cue": "Open the hips and arms to the side, gaze over the front hand." },
+      { "pose": "Reverse Warrior", "breath": "2 breaths", "cue": "Front arm reaches up and back, gentle side bend, keep the lunge." },
+      { "pose": "Extended Side Angle", "breath": "3 breaths", "cue": "Front forearm to thigh (or hand to floor), top arm over the ear." },
+      { "pose": "Triangle (Trikonasana)", "breath": "3 breaths", "cue": "Straighten the front leg, hinge, bottom hand to shin, top hand to sky." },
+      { "pose": "Wide-Legged Forward Fold", "breath": "3 breaths", "cue": "Feet wide, fold between the legs, let the head hang." },
+      { "pose": "Switch sides", "breath": "—", "cue": "Step to the other side and run the whole sequence again." }
+    ]},
+    { "id": "hip-opener", "name": "Hip-Opener Flow", "sanskrit": "Hip Mobility Sequence", "use": "recovery", "level": "beginner", "duration": "6–8 min", "rounds": "1 round per side", "summary": "Chains the deep hip poses together. Flow through them lightly before training; hold each long (45–90 sec) after training or on a rest day for real range.", "why_bjj": "Guard, shrimping, and hip escapes all live and die on hip range. The single most sport-specific mobility block you can do.", "steps": [
+      { "pose": "Low Lunge (Anjaneyasana)", "breath": "Hold / flow", "cue": "Back knee down, sink the hips forward, reach the arms up." },
+      { "pose": "Lizard (Utthan Pristhasana)", "breath": "Hold / flow", "cue": "Both hands inside the front foot, drop the hips, forearms down if you can." },
+      { "pose": "Half Pigeon", "breath": "Hold / flow", "cue": "Front shin across, fold over it, breathe into the glute." },
+      { "pose": "90/90 Switches", "breath": "Flow", "cue": "Both knees at 90°, rotate the knees side to side, chest tall." },
+      { "pose": "Deep Squat (Malasana)", "breath": "Hold", "cue": "Feet flat, elbows pry the knees out, spine long, rock gently." },
+      { "pose": "Down Dog reset → switch sides", "breath": "—", "cue": "Return through Down Dog and repeat lunge→lizard→pigeon on the other leg." }
+    ]},
+    { "id": "moon", "name": "Moon Salutation", "sanskrit": "Chandra Namaskar", "use": "recovery", "level": "intermediate", "duration": "6–8 min", "rounds": "1–2 rounds", "summary": "The cooling, side-to-side counterpart to the sun salutation. Lateral movement your body rarely gets, since almost all training is front-to-back.", "why_bjj": "Restores side-body length and lateral hip mobility that grappling and lifting neglect — a great evening wind-down or recovery-day flow.", "steps": [
+      { "pose": "Standing Side Bend (Crescent)", "breath": "Inhale/Exhale", "cue": "Arms overhead, interlace, bend to one side then the other." },
+      { "pose": "Goddess (Utkata Konasana)", "breath": "2 breaths", "cue": "Wide stance, toes out, sink into a deep sumo squat, arms in a goalpost." },
+      { "pose": "Star", "breath": "1 breath", "cue": "Straighten the legs, arms and legs spread wide." },
+      { "pose": "Triangle (Trikonasana)", "breath": "3 breaths", "cue": "Turn one foot out, hinge sideways, bottom hand to shin." },
+      { "pose": "Pyramid (Parsvottanasana)", "breath": "3 breaths", "cue": "Square the hips, fold over the front leg." },
+      { "pose": "Low Lunge → Side Lunge (Skandasana)", "breath": "Flow", "cue": "Lunge, then shift weight side to side keeping one leg straight." },
+      { "pose": "Mirror back to center", "breath": "—", "cue": "Reverse the whole sequence back through the other side to standing." }
+    ]},
+    { "id": "ground-flow", "name": "Grappler Ground Flow", "sanskrit": "Ginástica Natural / Animal Flow inspired", "use": "warmup", "level": "intermediate", "duration": "5–7 min", "rounds": "2–3 easy rounds", "summary": "The grappler's version of a vinyasa — ground movement strung together with breath. Inspired by Ginástica Natural (created by BJJ black belt Álvaro Romano) and Animal Flow.", "why_bjj": "This is BJJ movement itself — bridging, shrimping, and rotating under load. Doubles as a warmup and as solo movement drilling.", "steps": [
+      { "pose": "Bridge (Setu)", "breath": "Flow", "cue": "On your back, feet planted, drive the hips up, then bridge over each shoulder." },
+      { "pose": "Shrimp / Hip Escape", "breath": "Flow", "cue": "Frame and shrimp your hips back, alternating sides down the mat (or in place)." },
+      { "pose": "Sit-through (Beast → rotate)", "breath": "Flow", "cue": "From all fours on the balls of the feet, kick one leg through and rotate to face up." },
+      { "pose": "Table → Reach Under (Thread)", "breath": "Flow", "cue": "From all fours, thread one arm under and through, then open to the ceiling." },
+      { "pose": "Down Dog → Cobra Wave", "breath": "Flow", "cue": "Flow from Down Dog forward into low Cobra and back, like a wave through the spine." },
+      { "pose": "Get-up to Squat", "breath": "Flow", "cue": "Roll or rock up to a deep squat, stand, reset, and repeat the round." }
+    ]},
+    { "id": "deep-yoga", "name": "Post-Lift Deep Yoga", "sanskrit": "Restorative Cool-down", "use": "recovery", "level": "beginner", "duration": "5–8 min", "rounds": "hold each 45–90 sec", "summary": "The long, deep holds — done AFTER training when releasing tension helps recovery instead of dulling performance. Also a full session on its own for a rest day.", "why_bjj": "Undoes the compression of lifting and rolling, restores range, and calms the nervous system so you recover faster between sessions.", "steps": [
+      { "pose": "Pigeon Pose", "breath": "60–90 sec/side", "cue": "Deep glute and hip opener — gold for guard players. Fold over the front shin." },
+      { "pose": "Lizard Pose", "breath": "45–60 sec/side", "cue": "Hip flexors and inner thigh; forearms down if available." },
+      { "pose": "Figure-4 / Reclined Pigeon", "breath": "60 sec/side", "cue": "Gentler glute release on your back if full pigeon is too much." },
+      { "pose": "Seated Forward Fold", "breath": "60 sec", "cue": "Hamstrings and low back; lead with the chest, not the chin." },
+      { "pose": "Supine Spinal Twist", "breath": "45 sec/side", "cue": "Knees fall to one side, arms wide, decompress the spine after loading." },
+      { "pose": "Child's Pose (Balasana)", "breath": "60 sec", "cue": "Knees wide, hips back, breathe into the back to finish." }
+    ]}
+  ]
+};
+
+const USE_LABELS = { all: "All", warmup: "Pre-lift Warmup", recovery: "Recovery / Post", anytime: "Anytime" };
+let activeFilter = "all";
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render() {
+  document.getElementById("title").textContent = DATA.meta.title;
+  document.getElementById("subtitle").textContent = DATA.meta.subtitle;
+  document.getElementById("rule").innerHTML = "<strong>How to use it:</strong> " + esc(DATA.meta.note);
+  document.getElementById("version").textContent = "v" + DATA.meta.version + " · updated " + DATA.meta.updated;
+
+  // filters
+  const uses = ["all", "warmup", "recovery", "anytime"];
+  document.getElementById("filters").innerHTML = uses.map(u =>
+    `<button class="chip ${u===activeFilter?'active':''}" data-use="${u}">${USE_LABELS[u]}</button>`
+  ).join("");
+  document.querySelectorAll(".chip").forEach(c =>
+    c.addEventListener("click", () => { activeFilter = c.dataset.use; render(); })
+  );
+
+  const flows = DATA.flows.filter(f => activeFilter === "all" || f.use === activeFilter);
+  document.getElementById("count").textContent =
+    flows.length + (flows.length === 1 ? " flow" : " flows");
+
+  document.getElementById("flows").innerHTML = flows.length ? flows.map(f => `
+    <section class="flow" data-id="${f.id}">
+      <div class="flow-head" role="button" tabindex="0">
+        <div class="flow-title">
+          <h2>${esc(f.name)}</h2>
+          <div class="sanskrit">${esc(f.sanskrit)}</div>
+          <p class="flow-summary">${esc(f.summary)}</p>
+          <div class="badges">
+            <span class="badge use-${f.use}">${USE_LABELS[f.use]}</span>
+            <span class="badge meta">${esc(f.level)}</span>
+            <span class="badge meta">${esc(f.duration)}</span>
+          </div>
+        </div>
+        <div class="chevron">&#8250;</div>
+      </div>
+      <div class="flow-body">
+        <div class="flow-body-inner">
+          <div class="why"><b>Why it helps your BJJ:</b> ${esc(f.why_bjj)}</div>
+          <div class="meta-row">
+            <span><b>Duration:</b> ${esc(f.duration)}</span>
+            <span><b>Rounds:</b> ${esc(f.rounds)}</span>
+            <span><b>Level:</b> ${esc(f.level)}</span>
+          </div>
+          <ol class="steps">
+            ${f.steps.map(s => `
+              <li>
+                <span class="pose">${esc(s.pose)}</span><span class="breath">${esc(s.breath)}</span>
+                <div class="step-cue">${esc(s.cue)}</div>
+              </li>`).join("")}
+          </ol>
+        </div>
+      </div>
+    </section>
+  `).join("") : `<div class="empty">No flows in this category.</div>`;
+
+  document.querySelectorAll(".flow-head").forEach(h => {
+    const toggle = () => h.parentElement.classList.toggle("open");
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+}
+render();
+</script>
+</body>
+</html>
